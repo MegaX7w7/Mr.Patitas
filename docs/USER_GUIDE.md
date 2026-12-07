@@ -6,7 +6,7 @@ Guía práctica para navegar, buscar, filtrar, consultar productos, autenticarse
 
 ## 1. Dos formas de abrir Mr. Patitas
 
-- **Versión Web Online (Render + Supabase):** abra la URL HTTPS publicada (`https://<tu-sitio>.onrender.com`). Incluye todas las funciones: catálogo en PostgreSQL, búsqueda híbrida, registro/login, carrito persistente e inicio transaccional de pedido.
+- **Versión Web Online (Render + Supabase):** abra la URL HTTPS publicada (`https://mr-patitas.onrender.com`). Incluye todas las funciones: catálogo en PostgreSQL, búsqueda híbrida, registro/login, carrito persistente e inicio transaccional de pedido.
 - **Demostración Offline (Windows):** copie la carpeta `entrega/` y haga doble clic en `entrega/iniciar_mr_patitas.bat`. Permite explorar los 20 productos, el buscador de 6 componentes, filtros y recomendaciones sin Internet; el login y el carrito están reservados para la versión online.
 
 ## 2. Buscar y filtrar productos
