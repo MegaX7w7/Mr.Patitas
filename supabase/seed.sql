@@ -39,8 +39,8 @@ values
     true,
     12,
     'alimentoRazasGrandes',
-    'Ilustración referencial de bolsa de alimento alto en proteína para mascotas de razas grandes',
-    true,
+    'Alimento para perros: perro grande junto a un plato de alimento seco y empaque',
+    false,
     true
   ),
   (
@@ -61,8 +61,8 @@ values
     true,
     14,
     'gimnasioMascotas',
-    'Ilustración referencial de gimnasio de dos niveles en fique, terciopelo y tríplex pino',
-    true,
+    'Gimnasio de dos niveles para mascotas con estructura elevada y gato',
+    false,
     true
   ),
   (
@@ -83,8 +83,8 @@ values
     true,
     38,
     'rascadorDesestresante',
-    'Ilustración referencial de rascador desestresante fabricado en pino y fique',
-    true,
+    'Rascador desestresante esférico montado sobre base de madera',
+    false,
     true
   ),
   (
@@ -105,8 +105,8 @@ values
     true,
     29,
     'camaTerciopelo',
-    'Ilustración referencial de cama en terciopelo, espuma y guata para perros y gatos',
-    true,
+    'Cama acolchada morada para mascotas con dos gatos descansando',
+    false,
     true
   ),
   (
@@ -127,8 +127,8 @@ values
     true,
     36,
     'rampaPerros',
-    'Ilustración referencial de rampa de 4 alturas en tríplex pino y moqueta para perros pequeños',
-    true,
+    'Rampa inclinada para perros pequeños con soporte de madera',
+    false,
     true
   ),
   (
@@ -149,8 +149,8 @@ values
     true,
     47,
     'camaEspuma',
-    'Ilustración referencial de cama con espuma de alta calidad y piel de durazno para perros y gatos',
-    true,
+    'Cama acolchada negra con bordes elevados para perros y gatos',
+    false,
     true
   ),
   (
@@ -171,7 +171,7 @@ values
     true,
     70,
     'platoAcero',
-    'Ilustración referencial de plato de acero inoxidable de 14 cm con borde antideslizante',
+    'Imagen ilustrativa de recipientes metálicos para alimento y agua de mascotas',
     true,
     true
   ),
@@ -193,7 +193,7 @@ values
     true,
     56,
     'camaMemoryFoam',
-    'Ilustración referencial de cama memory foam con piel de durazno antirrasguños para perros',
+    'Imagen ilustrativa de camas acolchadas con forma de huella en varios colores',
     true,
     true
   ),
@@ -215,8 +215,8 @@ values
     true,
     100,
     'rascadorGato',
-    'Ilustración referencial de rascador para gatos en tríplex pino, MDF, fique y cartón',
-    true,
+    'Rascador para gatos en cartón con forma de huella y superficies circulares',
+    false,
     true
   ),
   (
@@ -237,8 +237,8 @@ values
     true,
     79,
     'camaRazaGrande',
-    'Ilustración referencial de cama para perros de raza grande en espuma y piel de durazno antirrasguños',
-    true,
+    'Cama rectangular gris acolchada con bordes elevados para perros',
+    false,
     true
   ),
   (
@@ -259,8 +259,8 @@ values
     true,
     40,
     'camaAltaDensidad',
-    'Ilustración referencial de cama en guata de alta densidad, piel de durazno antirrasguños y paño',
-    true,
+    'Cama acolchada gris y blanca con interior mullido para perros y gatos',
+    false,
     true
   ),
   (
@@ -281,8 +281,8 @@ values
     true,
     31,
     'camaRazaPequena',
-    'Ilustración referencial de cama en guata y super nylon para perros de raza pequeña',
-    true,
+    'Cama rectangular marrón acolchada con bordes bajos para perros',
+    false,
     true
   ),
   (
@@ -303,8 +303,8 @@ values
     true,
     86,
     'huesoCaucho',
-    'Ilustración referencial de hueso de caucho para perros',
-    true,
+    'Hueso masticable azul con extremos verdes para perros',
+    false,
     true
   ),
   (
@@ -325,8 +325,8 @@ values
     true,
     200,
     'embutidoPerro',
-    'Ilustración referencial de embutido de 500 g a base de carne y verduras para perros',
-    true,
+    'Embutido para perros en presentación tipo salchicha con empaque rojo',
+    false,
     true
   ),
   (
@@ -347,8 +347,8 @@ values
     true,
     69,
     'comederoDobleGato',
-    'Ilustración referencial de comedero doble en tríplex pino y acero para gatos',
-    true,
+    'Comedor elevado de madera con dos recipientes metálicos para gatos',
+    false,
     true
   ),
   (
@@ -369,8 +369,8 @@ values
     true,
     48,
     'jugueteAntiestres',
-    'Ilustración referencial de juguete de caucho antiestrés con puntos para masajear encías',
-    true,
+    'Juguete mordedor azul alargado con superficie texturizada',
+    false,
     true
   ),
   (
@@ -391,8 +391,8 @@ values
     true,
     120,
     'pelotaCauchoLazo',
-    'Ilustración referencial de pelota de caucho compacto con lazo para perros',
-    true,
+    'Pelota azul texturizada con lazo para perros',
+    false,
     true
   ),
   (
@@ -413,8 +413,8 @@ values
     true,
     150,
     'juguetePlumasGato',
-    'Ilustración referencial de juguete interactivo de plumas naturales para gatos',
-    true,
+    'Juguete interactivo tipo varita con plumas de colores para gatos',
+    false,
     true
   ),
   (
@@ -435,7 +435,7 @@ values
     true,
     90,
     'bocadillosMascotas',
-    'Ilustración referencial de bocadillos con probióticos y prebióticos para perros y gatos',
+    'Imagen ilustrativa de empaque turquesa de bocadillos para perros y gatos',
     true,
     true
   ),
@@ -457,7 +457,7 @@ values
     true,
     180,
     'galletasSalmon',
-    'Ilustración referencial de galletas de salmón para cuidado dental de perros y gatos',
+    'Imagen ilustrativa genérica de perro y gato junto a un recipiente de alimento (reemplazable por foto literal de galletas de salmón)',
     true,
     true
   )

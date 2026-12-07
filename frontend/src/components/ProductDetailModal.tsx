@@ -112,7 +112,7 @@ export function ProductDetailModal({
           <div className="md:col-span-5">
             <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
               <img
-                src={resolveProductImage(product.imageKey)}
+                src={resolveProductImage(product.imageKey, product.sku)}
                 alt={product.imageAlt}
                 className="aspect-[10/7] w-full rounded-xl object-contain"
               />

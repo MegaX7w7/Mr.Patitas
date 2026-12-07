@@ -17,7 +17,7 @@ export function ProductCard({
   onSelectProduct,
   onQuickAddToCart,
 }: ProductCardProps) {
-  const imageSrc = resolveProductImage(product.imageKey);
+  const imageSrc = resolveProductImage(product.imageKey, product.sku);
   const outOfStock = product.stock <= 0 || !product.isActive;
 
   return (

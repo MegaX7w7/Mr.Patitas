@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+  PRODUCT_IMAGES_BY_SKU,
+  resolveProductImage,
+} from '../../frontend/src/assets/images';
 import { CATALOG_PRODUCTS } from '../../frontend/src/data/catalogProducts';
 import { SearchService } from '../../frontend/src/search/SearchService';
 import {
@@ -188,5 +192,27 @@ describe('Catálogo reconciliado con PRODUCTOS.xlsx y pruebas obligatorias de b�
       { id: 'c2', productId: p20.id, quantity: 3, product: p20, subtotalCop: 15000 },
     ]);
     expect(total).toBe(64000);
+  });
+
+  it('asocia exactamente 1 imagen única por SKU (SKU001–SKU020) y marca los 4 casos ilustrativos', () => {
+    const skuKeys = Object.keys(PRODUCT_IMAGES_BY_SKU).sort();
+    expect(skuKeys).toHaveLength(20);
+
+    const resolvedAssets = new Set<string>();
+    const illustrativeSkus: string[] = [];
+
+    for (const product of CATALOG_PRODUCTS) {
+      const bySku = PRODUCT_IMAGES_BY_SKU[product.sku];
+      expect(bySku).toBeTruthy();
+      expect(resolveProductImage(product.imageKey, product.sku)).toBe(bySku);
+      expect(resolveProductImage(product.imageKey)).toBe(bySku);
+      resolvedAssets.add(bySku);
+      if (product.imageIsIllustrative) {
+        illustrativeSkus.push(product.sku);
+      }
+    }
+
+    expect(resolvedAssets.size).toBe(20);
+    expect(illustrativeSkus.sort()).toEqual(['SKU007', 'SKU008', 'SKU019', 'SKU020']);
   });
 });

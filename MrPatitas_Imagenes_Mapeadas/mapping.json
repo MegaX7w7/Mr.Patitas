@@ -1,0 +1,182 @@
+[
+  {
+    "sku": "SKU001",
+    "source_file": "I1.png",
+    "target_file": "images/SKU001_alimento_alto_proteina_razas_grandes.png",
+    "product_name_from_excel": "Alimento alto en proteína para razas grandes",
+    "visual_identification": "Perro grande junto a un plato de alimento seco y un empaque.",
+    "confidence": "Alta",
+    "matching_note": "La imagen representa alimento para perro; el contenido alto en proteína no puede verificarse visualmente."
+  },
+  {
+    "sku": "SKU002",
+    "source_file": "I2.png",
+    "target_file": "images/SKU002_gimnasio_dos_niveles_mascotas.png",
+    "product_name_from_excel": "Gimnasio de dos niveles para mascotas",
+    "visual_identification": "Gato sobre una estructura elevada tipo gimnasio/rascador.",
+    "confidence": "Alta",
+    "matching_note": "La estructura se aprecia, pero los materiales descritos en Excel no pueden confirmarse por la foto."
+  },
+  {
+    "sku": "SKU003",
+    "source_file": "I3.png",
+    "target_file": "images/SKU003_rascador_desestresante_pino_fique.png",
+    "product_name_from_excel": "Rascador desestresante para mascotas",
+    "visual_identification": "Elemento rascador esférico de sisal/fique montado sobre una base de madera.",
+    "confidence": "Alta",
+    "matching_note": "La imagen es compatible con un rascador; el tipo exacto de madera y el grosor del fique no son verificables."
+  },
+  {
+    "sku": "SKU004",
+    "source_file": "I4.png",
+    "target_file": "images/SKU004_cama_perros_gatos_terciopelo.png",
+    "product_name_from_excel": "Cama para perros y gatos de terciopelo",
+    "visual_identification": "Dos gatos descansando en una cama acolchada morada.",
+    "confidence": "Alta",
+    "matching_note": "El uso como cama es claro; la composición textil exacta no puede verificarse visualmente."
+  },
+  {
+    "sku": "SKU005",
+    "source_file": "I5.png",
+    "target_file": "images/SKU005_rampa_perros_pequenos_cuatro_alturas.png",
+    "product_name_from_excel": "Rampa para perros pequeños de cuatro alturas",
+    "visual_identification": "Rampa/plataforma inclinada con estructura de soporte de madera.",
+    "confidence": "Alta",
+    "matching_note": "La función de rampa es clara; la foto no permite contar ni confirmar las cuatro alturas."
+  },
+  {
+    "sku": "SKU006",
+    "source_file": "I6.png",
+    "target_file": "images/SKU006_cama_perros_gatos_espuma.png",
+    "product_name_from_excel": "Cama para perros y gatos de espuma",
+    "visual_identification": "Cama acolchada negra con bordes elevados.",
+    "confidence": "Media-alta",
+    "matching_note": "La imagen muestra una cama; no permite distinguir el tipo de espuma ni confirmar piel de durazno."
+  },
+  {
+    "sku": "SKU007",
+    "source_file": "I7.png",
+    "target_file": "images/SKU007_plato_acero_inoxidable_antideslizante.png",
+    "product_name_from_excel": "Plato de acero inoxidable antideslizante de 14 cm",
+    "visual_identification": "Recipientes metálicos para alimento/agua de mascotas.",
+    "confidence": "Media",
+    "matching_note": "La foto muestra dos recipientes, mientras Excel describe un plato de 14 cm. Usarla como imagen ilustrativa del tipo de producto."
+  },
+  {
+    "sku": "SKU008",
+    "source_file": "I8.png",
+    "target_file": "images/SKU008_cama_memory_foam_antirasgunos.png",
+    "product_name_from_excel": "Cama para perros de memory foam",
+    "visual_identification": "Conjunto de camas acolchadas con forma de huella en varios colores.",
+    "confidence": "Media",
+    "matching_note": "La imagen representa camas, pero no confirma que sean memory foam ni que estén diseñadas para razas grandes."
+  },
+  {
+    "sku": "SKU009",
+    "source_file": "I9.png",
+    "target_file": "images/SKU009_rascador_gatos_fique_carton.png",
+    "product_name_from_excel": "Rascador para gatos",
+    "visual_identification": "Rascador de cartón con forma de huella, con superficies circulares de sisal/fique.",
+    "confidence": "Alta",
+    "matching_note": "La función de rascador para gatos es clara; no se distinguen todos los materiales descritos en Excel."
+  },
+  {
+    "sku": "SKU010",
+    "source_file": "I10.png",
+    "target_file": "images/SKU010_cama_perro_raza_grande.png",
+    "product_name_from_excel": "Cama para perros de raza grande",
+    "visual_identification": "Cama rectangular gris, acolchada y con bordes elevados.",
+    "confidence": "Alta",
+    "matching_note": "La imagen corresponde claramente a una cama; el tamaño para raza grande debe sustentarse en el registro del producto, no en la foto."
+  },
+  {
+    "sku": "SKU011",
+    "source_file": "I11.png",
+    "target_file": "images/SKU011_cama_perros_gatos_guata_alta_densidad.png",
+    "product_name_from_excel": "Cama para perros y gatos de guata de alta densidad",
+    "visual_identification": "Cama acolchada gris y blanca con interior mullido.",
+    "confidence": "Alta",
+    "matching_note": "La cama es visible; densidad de guata y composición textil no se verifican visualmente."
+  },
+  {
+    "sku": "SKU012",
+    "source_file": "I12.png",
+    "target_file": "images/SKU012_cama_perro_raza_pequena.png",
+    "product_name_from_excel": "Cama para perros de raza pequeña",
+    "visual_identification": "Cama rectangular marrón acolchada con bordes bajos.",
+    "confidence": "Media-alta",
+    "matching_note": "La imagen muestra una cama; la talla pequeña debe mantenerse según el Excel."
+  },
+  {
+    "sku": "SKU013",
+    "source_file": "I13.png",
+    "target_file": "images/SKU013_hueso_caucho_perros.png",
+    "product_name_from_excel": "Hueso de caucho para perros",
+    "visual_identification": "Juguete masticable azul con extremos verdes, con forma de hueso.",
+    "confidence": "Alta",
+    "matching_note": "La forma y el uso como mordedor son compatibles; no se puede verificar el material exacto."
+  },
+  {
+    "sku": "SKU014",
+    "source_file": "I14.png",
+    "target_file": "images/SKU014_embutido_perros_500g.png",
+    "product_name_from_excel": "Embutido para perros de 500 g",
+    "visual_identification": "Producto tipo salchicha/embutido en empaque rojo.",
+    "confidence": "Alta",
+    "matching_note": "La presentación coincide con el tipo de producto; la composición de carne y verduras proviene del Excel."
+  },
+  {
+    "sku": "SKU015",
+    "source_file": "I15.png",
+    "target_file": "images/SKU015_comedor_gatos_dos_puestos.png",
+    "product_name_from_excel": "Comedor para gatos de dos puestos",
+    "visual_identification": "Comedero elevado de madera con dos recipientes de acero inoxidable.",
+    "confidence": "Alta",
+    "matching_note": "La imagen coincide visualmente con la descripción del comedor de dos puestos."
+  },
+  {
+    "sku": "SKU016",
+    "source_file": "I16.png",
+    "target_file": "images/SKU016_juguete_caucho_masaje_encias.png",
+    "product_name_from_excel": "Juguete de caucho antiestrés para masajear encías",
+    "visual_identification": "Mordedor azul alargado con superficie texturizada y extremos de agarre.",
+    "confidence": "Alta",
+    "matching_note": "La textura es visible; la función específica de masaje de encías procede de la descripción del Excel."
+  },
+  {
+    "sku": "SKU017",
+    "source_file": "I17.png",
+    "target_file": "images/SKU017_pelota_caucho_lazo_perros.png",
+    "product_name_from_excel": "Pelota de caucho compacto con lazo para perros",
+    "visual_identification": "Pelota azul texturizada unida a una cuerda.",
+    "confidence": "Alta",
+    "matching_note": "La imagen coincide directamente con la pelota con lazo."
+  },
+  {
+    "sku": "SKU018",
+    "source_file": "I18.png",
+    "target_file": "images/SKU018_juguete_gatos_plumas_naturales.png",
+    "product_name_from_excel": "Juguete interactivo para gatos con plumas",
+    "visual_identification": "Varita para gatos con un señuelo de plumas de colores.",
+    "confidence": "Alta",
+    "matching_note": "La forma y el uso son claros; que las plumas sean naturales no puede verificarse visualmente."
+  },
+  {
+    "sku": "SKU019",
+    "source_file": "I19.png",
+    "target_file": "images/SKU019_bocadillos_perros_gatos_probioticos.png",
+    "product_name_from_excel": "Bocadillos para perros y gatos con probióticos y prebióticos",
+    "visual_identification": "Empaque turquesa de producto para mascotas con imágenes de un perro y un gato.",
+    "confidence": "Media",
+    "matching_note": "El empaque sugiere un producto para ambas especies; el contenido de probióticos/prebióticos debe tomarse únicamente del Excel."
+  },
+  {
+    "sku": "SKU020",
+    "source_file": "I20.png",
+    "target_file": "images/SKU020_galletas_salmon_cuidado_dental.png",
+    "product_name_from_excel": "Galletas de salmón para perros y gatos con cuidado dental",
+    "visual_identification": "Imagen genérica de un gato y un perro junto a un recipiente de alimento.",
+    "confidence": "Baja-media",
+    "matching_note": "No se observan galletas, salmón ni una característica dental. Asignación por correspondencia de numeración I20/SKU020; usarla solo como imagen ilustrativa o solicitar una foto más específica."
+  }
+]

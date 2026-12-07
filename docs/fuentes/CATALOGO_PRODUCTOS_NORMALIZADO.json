@@ -36,8 +36,8 @@
       "price_cop": 24500,
       "stock": 12,
       "image_key": "alimentoRazasGrandes",
-      "image_alt": "Ilustración referencial de bolsa de alimento alto en proteína para mascotas de razas grandes",
-      "image_is_illustrative": true
+      "image_alt": "Alimento para perros: perro grande junto a un plato de alimento seco y empaque",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU002",
@@ -55,8 +55,8 @@
       "price_cop": 160000,
       "stock": 14,
       "image_key": "gimnasioMascotas",
-      "image_alt": "Ilustración referencial de gimnasio de dos niveles en fique, terciopelo y tríplex pino",
-      "image_is_illustrative": true
+      "image_alt": "Gimnasio de dos niveles para mascotas con estructura elevada y gato",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU003",
@@ -74,8 +74,8 @@
       "price_cop": 86000,
       "stock": 38,
       "image_key": "rascadorDesestresante",
-      "image_alt": "Ilustración referencial de rascador desestresante fabricado en pino y fique",
-      "image_is_illustrative": true
+      "image_alt": "Rascador desestresante esférico montado sobre base de madera",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU004",
@@ -93,8 +93,8 @@
       "price_cop": 46300,
       "stock": 29,
       "image_key": "camaTerciopelo",
-      "image_alt": "Ilustración referencial de cama en terciopelo, espuma y guata para perros y gatos",
-      "image_is_illustrative": true
+      "image_alt": "Cama acolchada morada para mascotas con dos gatos descansando",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU005",
@@ -112,8 +112,8 @@
       "price_cop": 175000,
       "stock": 36,
       "image_key": "rampaPerros",
-      "image_alt": "Ilustración referencial de rampa de 4 alturas en tríplex pino y moqueta para perros pequeños",
-      "image_is_illustrative": true
+      "image_alt": "Rampa inclinada para perros pequeños con soporte de madera",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU006",
@@ -131,8 +131,8 @@
       "price_cop": 65000,
       "stock": 47,
       "image_key": "camaEspuma",
-      "image_alt": "Ilustración referencial de cama con espuma de alta calidad y piel de durazno para perros y gatos",
-      "image_is_illustrative": true
+      "image_alt": "Cama acolchada negra con bordes elevados para perros y gatos",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU007",
@@ -150,7 +150,7 @@
       "price_cop": 33000,
       "stock": 70,
       "image_key": "platoAcero",
-      "image_alt": "Ilustración referencial de plato de acero inoxidable de 14 cm con borde antideslizante",
+      "image_alt": "Imagen ilustrativa de recipientes metálicos para alimento y agua de mascotas",
       "image_is_illustrative": true
     },
     {
@@ -169,7 +169,7 @@
       "price_cop": 120000,
       "stock": 56,
       "image_key": "camaMemoryFoam",
-      "image_alt": "Ilustración referencial de cama memory foam con piel de durazno antirrasguños para perros",
+      "image_alt": "Imagen ilustrativa de camas acolchadas con forma de huella en varios colores",
       "image_is_illustrative": true
     },
     {
@@ -188,8 +188,8 @@
       "price_cop": 55000,
       "stock": 100,
       "image_key": "rascadorGato",
-      "image_alt": "Ilustración referencial de rascador para gatos en tríplex pino, MDF, fique y cartón",
-      "image_is_illustrative": true
+      "image_alt": "Rascador para gatos en cartón con forma de huella y superficies circulares",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU010",
@@ -207,8 +207,8 @@
       "price_cop": 140000,
       "stock": 79,
       "image_key": "camaRazaGrande",
-      "image_alt": "Ilustración referencial de cama para perros de raza grande en espuma y piel de durazno antirrasguños",
-      "image_is_illustrative": true
+      "image_alt": "Cama rectangular gris acolchada con bordes elevados para perros",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU011",
@@ -226,8 +226,8 @@
       "price_cop": 160000,
       "stock": 40,
       "image_key": "camaAltaDensidad",
-      "image_alt": "Ilustración referencial de cama en guata de alta densidad, piel de durazno antirrasguños y paño",
-      "image_is_illustrative": true
+      "image_alt": "Cama acolchada gris y blanca con interior mullido para perros y gatos",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU012",
@@ -245,8 +245,8 @@
       "price_cop": 40000,
       "stock": 31,
       "image_key": "camaRazaPequena",
-      "image_alt": "Ilustración referencial de cama en guata y super nylon para perros de raza pequeña",
-      "image_is_illustrative": true
+      "image_alt": "Cama rectangular marrón acolchada con bordes bajos para perros",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU013",
@@ -264,8 +264,8 @@
       "price_cop": 12500,
       "stock": 86,
       "image_key": "huesoCaucho",
-      "image_alt": "Ilustración referencial de hueso de caucho para perros",
-      "image_is_illustrative": true
+      "image_alt": "Hueso masticable azul con extremos verdes para perros",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU014",
@@ -283,8 +283,8 @@
       "price_cop": 8000,
       "stock": 200,
       "image_key": "embutidoPerro",
-      "image_alt": "Ilustración referencial de embutido de 500 g a base de carne y verduras para perros",
-      "image_is_illustrative": true
+      "image_alt": "Embutido para perros en presentación tipo salchicha con empaque rojo",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU015",
@@ -302,8 +302,8 @@
       "price_cop": 35000,
       "stock": 69,
       "image_key": "comederoDobleGato",
-      "image_alt": "Ilustración referencial de comedero doble en tríplex pino y acero para gatos",
-      "image_is_illustrative": true
+      "image_alt": "Comedor elevado de madera con dos recipientes metálicos para gatos",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU016",
@@ -321,8 +321,8 @@
       "price_cop": 37000,
       "stock": 48,
       "image_key": "jugueteAntiestres",
-      "image_alt": "Ilustración referencial de juguete de caucho antiestrés con puntos para masajear encías",
-      "image_is_illustrative": true
+      "image_alt": "Juguete mordedor azul alargado con superficie texturizada",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU017",
@@ -340,8 +340,8 @@
       "price_cop": 16000,
       "stock": 120,
       "image_key": "pelotaCauchoLazo",
-      "image_alt": "Ilustración referencial de pelota de caucho compacto con lazo para perros",
-      "image_is_illustrative": true
+      "image_alt": "Pelota azul texturizada con lazo para perros",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU018",
@@ -359,8 +359,8 @@
       "price_cop": 10000,
       "stock": 150,
       "image_key": "juguetePlumasGato",
-      "image_alt": "Ilustración referencial de juguete interactivo de plumas naturales para gatos",
-      "image_is_illustrative": true
+      "image_alt": "Juguete interactivo tipo varita con plumas de colores para gatos",
+      "image_is_illustrative": false
     },
     {
       "sku": "SKU019",
@@ -378,7 +378,7 @@
       "price_cop": 18000,
       "stock": 90,
       "image_key": "bocadillosMascotas",
-      "image_alt": "Ilustración referencial de bocadillos con probióticos y prebióticos para perros y gatos",
+      "image_alt": "Imagen ilustrativa de empaque turquesa de bocadillos para perros y gatos",
       "image_is_illustrative": true
     },
     {
@@ -397,7 +397,7 @@
       "price_cop": 5000,
       "stock": 180,
       "image_key": "galletasSalmon",
-      "image_alt": "Ilustración referencial de galletas de salmón para cuidado dental de perros y gatos",
+      "image_alt": "Imagen ilustrativa genérica de perro y gato junto a un recipiente de alimento (reemplazable por foto literal de galletas de salmón)",
       "image_is_illustrative": true
     }
   ]
