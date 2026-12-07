@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-label="Ilustración referencial de pelota de caucho con lazo para perros">
+  <rect width="400" height="280" rx="20" fill="#FEF5E7"/>
+  <ellipse cx="194" cy="226" rx="116" ry="14" fill="#9A4816" opacity="0.14"/>
+  <path d="M180 144 C 242 144, 248 92, 294 102 C 330 110, 322 162, 274 160 C 234 158, 210 152, 180 148" fill="none" stroke="#1E4D4F" stroke-width="14" stroke-linecap="round"/>
+  <path d="M180 144 C 242 144, 248 92, 294 102 C 330 110, 322 162, 274 160" fill="none" stroke="#D9A86C" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <circle cx="146" cy="148" r="56" fill="#D96B27"/>
+  <path d="M108 114 C 132 136, 132 164, 108 184" fill="none" stroke="#FAF8F5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M184 114 C 160 136, 160 164, 184 184" fill="none" stroke="#FAF8F5" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+@startuml
+title Mr. Patitas — Secuencia de Registro, Inicio y Cierre de Sesión (Supabase Auth + RLS)
+skinparam shadowing false
+
+actor Cliente
+participant "AuthModal / Header\n(React)" as UI
+participant "authService" as AuthSvc
+participant "Supabase Auth" as SupaAuth
+database "PostgreSQL\n(auth.users / profiles)" as DB
+
+Cliente -> UI : completa correo y contraseña (registro o login)
+UI -> AuthSvc : signUpWithEmail() / signInWithEmail()
+AuthSvc -> SupaAuth : petición HTTPS con publishable key
+SupaAuth -> DB : valida credenciales / crea usuario (trigger crea profile)
+DB --> SupaAuth : usuario + sesión JWT
+SupaAuth --> AuthSvc : Session JWT (sin contraseñas en texto plano)
+AuthSvc --> UI : AuthUserView
+UI -> UI : actualiza estado autenticado y habilita carrito protegido por RLS
+
+Cliente -> UI : clic en Cerrar sesión
+UI -> AuthSvc : signOutUser()
+AuthSvc -> SupaAuth : invalida sesión activa
+SupaAuth --> UI : sesión cerrada (vuelve a rol anon)
+@enduml

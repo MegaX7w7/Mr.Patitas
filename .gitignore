@@ -7,15 +7,16 @@ backend/dist/
 .vite/
 *.tsbuildinfo
 
-# Pruebas y cobertura (futuras entregas)
+# Pruebas y cobertura
 coverage/
 playwright-report/
 test-results/
 
-# Variables de entorno y secretos
+# Variables de entorno y secretos (siempre permitir .env.example)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!frontend/.env.example
 *.local
 
 # Logs y archivos temporales del sistema / Office

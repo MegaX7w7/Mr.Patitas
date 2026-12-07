@@ -1,0 +1,49 @@
+@startuml
+title Mr. Patitas — Componentes y Despliegue (Online Render + Supabase y Paquete Offline)
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Cliente / Docente" as User
+actor "Desarrollador" as Dev
+
+package "Repositorio GitHub (main)" as Repo {
+  folder "frontend/" as FrontendCode
+  folder "supabase/" as SupabaseSql
+  folder "entrega/" as EntregaPkg
+}
+
+node "Render Static Site (HTTPS *.onrender.com)" as Render {
+  component "SPA React + TypeScript\n(frontend/dist/)\nMotor de búsqueda 6 componentes" as WebApp
+}
+
+cloud "Supabase (BaaS)" as Supabase {
+  component "Supabase Auth\n(JWT / Sesiones)" as Auth
+  component "Data API (PostgREST)\n+ RPC transaccionales" as DataApi
+  database "PostgreSQL\n(products, profiles, cart_items,\norders, order_items + RLS)" as Postgres
+}
+
+node "PC Windows (Modo Demostración Offline)" as OfflinePC {
+  artifact "entrega/iniciar_mr_patitas.bat" as Bat
+  artifact "entrega/MrPatitas.html\n(20 SKU embebidos, sin Auth/BD)" as OfflineHtml
+}
+
+Dev --> Repo : commits / Pull Requests
+Repo --> Render : Auto-Deploy (npm ci && npm run build)
+SupabaseSql ..> Postgres : migraciones y seed idempotente
+
+User --> WebApp : navegador HTTPS
+WebApp --> Auth : registro / login / logout
+WebApp --> DataApi : consultas y RPC (publishable key + JWT)
+DataApi --> Postgres : valida RLS, triggers y FOR UPDATE
+
+User --> Bat : doble clic (sin Node.js ni Internet)
+Bat --> OfflineHtml : abre por file:// (%~dp0)
+
+note bottom of WebApp
+  Solo usa VITE_SUPABASE_URL y
+  VITE_SUPABASE_PUBLISHABLE_KEY.
+  Nunca expone service_role.
+end note
+@enduml

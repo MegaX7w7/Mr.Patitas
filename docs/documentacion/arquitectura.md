@@ -1,6 +1,6 @@
-[← Volver al README principal](../../README.md)
-
 # Arquitectura y Funcionamiento — Entrega 2 de 3
+
+[← Volver al README principal](../../README.md)
 
 > **Alcance:** Este documento describe la arquitectura actual correspondiente a la **Entrega 2 de 3** de Mr. Patitas: interfaz web adaptable, 6 productos de prueba y distribución portable para Windows. Los componentes de backend, base de datos y motor de búsqueda se integran en la entrega final (3 de 3).
 
@@ -122,6 +122,7 @@ Funcionamiento de **`entrega/iniciar_mr_patitas.bat`**:
 ## 7. Arquitectura prevista para la entrega final (3 de 3)
 
 En la tercera y última entrega se contempla integrar:
+
 - Backend REST con **Node.js LTS + TypeScript + Fastify**.
 - **PostgreSQL** como base de datos principal junto con **Prisma o Drizzle ORM**.
 - Registro e inicio de sesión en servidor, catálogo mínimo de 20 artículos (`RF06`), vista ampliada de detalle (`RF08`), carrito de compras y validación de stock en servidor.

@@ -1,6 +1,6 @@
-[← Volver al README principal](../../README.md)
-
 # Catálogo de Prueba y Estado de Requisitos
+
+[← Volver al README principal](../../README.md)
 
 Referencia de requisitos del proyecto: [`docs/fuentes/EntregaMrPatitas.docx`](../fuentes/EntregaMrPatitas.docx). Se mantienen todos los requisitos funcionales (`RF01–RF13`), no funcionales (`RNF01–RNF07`) y casos de prueba (`CP01–CP12`), indicando su estado real en la **Entrega 2 de 3**.
 

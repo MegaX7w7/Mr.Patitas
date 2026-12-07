@@ -1,52 +1,38 @@
 ====================================================================
-MR. PATITAS — ENTREGA 2 DE 3
+MR. PATITAS — PAQUETE DE DEMOSTRACIÓN OFFLINE
 Institución Universitaria Politécnico Grancolombiano
 Software en Equipo (Metodología TSPi)
 ====================================================================
 
-1. CÓMO ABRIR LA APLICACIÓN
----------------------------
+1. CÓMO ABRIR ESTA DEMOSTRACIÓN LOCAL
+-------------------------------------
 1) Copie esta carpeta completa ("entrega") a cualquier ubicación de
-   su computador con Windows (incluso si la ruta contiene espacios).
-2) Haga doble clic en el archivo:
+   Windows (incluso si la ruta contiene espacios).
+2) Haga doble clic en:
       iniciar_mr_patitas.bat
-3) La página se abrirá automáticamente en su navegador predeterminado.
+3) La página se abrirá automáticamente en su navegador predeterminado
+   mediante file://, sin requerir Node.js, npm, servidor ni Internet.
 
-Alternativa: también puede hacer doble clic directamente sobre el
-archivo "MrPatitas.html" desde el Explorador de Windows.
-
-
-2. REQUISITOS
--------------
-- Un navegador web moderno en Windows (Microsoft Edge, Google Chrome
-  o Mozilla Firefox).
-- NO requiere instalar Node.js, npm, PostgreSQL, servidores locales,
-  Python, Visual Studio Code ni dependencias adicionales.
-- NO requiere conexión a Internet: el diseño, los estilos, la lógica
-  y las 6 ilustraciones están integrados dentro de "MrPatitas.html".
+Alternativa: también puede abrir directamente "MrPatitas.html".
 
 
-3. QUÉ INCLUYE ESTA SEGUNDA ENTREGA (2 DE 3)
---------------------------------------------
-- Encabezado con el nombre de Mr. Patitas y navegación adaptable a
-  escritorio y dispositivos móviles.
-- Sección principal de bienvenida.
-- Sección de categorías visuales (Alimentación, Paseo, Descanso,
-  Juguetes e Higiene).
-- Catálogo inicial con 6 productos de ejemplo (3 para perros y 3 para
-  gatos), mostrando imagen, nombre, especie, categoría, descripción
-  breve, atributos, precio de prueba y stock de prueba.
-- Pie de página informativo.
-
-IMPORTANTE: Todos los precios, descripciones y existencias mostradas
-son DATOS DE PRUEBA para esta entrega universitaria y NO representan
-un inventario comercial real.
+2. QUÉ INCLUYE ESTE MODO OFFLINE
+--------------------------------
+- Catálogo completo de 20 SKU (SKU001 a SKU020) embebido localmente.
+- Ilustraciones SVG referenciales integradas (no requieren Internet).
+- Motor de búsqueda híbrido completo (ProductHashTable, InvertedIndex,
+  SetOperations AND/OR, Trie de sugerencias, RankingEngine y
+  RecommendationEngine).
+- Filtros por categoría, especie, materiales, rango de precio COP
+  (supuesto) y stock disponible.
+- Ficha ampliada de detalle y productos relacionados.
 
 
-4. PENDIENTE PARA LA ENTREGA FINAL (3 DE 3)
--------------------------------------------
-En la entrega final se incorporarán: catálogo mínimo de 20 productos
-(RF06), registro e inicio de sesión, búsqueda básica y avanzada,
-motor de búsqueda con tablas hash, vista ampliada de detalle, carrito
-de compras, validación real de stock, backend Fastify y base de datos
-PostgreSQL.
+3. QUÉ ES EXCLUSIVO DE LA VERSIÓN WEB ONLINE (RENDER + SUPABASE)
+----------------------------------------------------------------
+Este archivo HTML offline NO simula backend ni base de datos.
+Las siguientes funciones operan únicamente en la versión web online
+desplegada en Render y conectada a Supabase:
+- Registro, inicio y cierre de sesión reales (Supabase Auth).
+- Carrito de compras persistente protegido por Row Level Security.
+- Validación transaccional de stock e inicio de pedidos en PostgreSQL.

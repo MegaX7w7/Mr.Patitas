@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-label="Ilustración referencial de embutido de 500 g para perros">
+  <rect width="400" height="280" rx="20" fill="#FDF2E9"/>
+  <ellipse cx="200" cy="220" rx="126" ry="15" fill="#9A4816" opacity="0.14"/>
+  <g transform="translate(200 142) rotate(-12)">
+    <rect x="-112" y="-38" width="224" height="76" rx="36" fill="#B85318"/>
+    <rect x="-60" y="-38" width="120" height="76" fill="#FAF8F5"/>
+    <rect x="-44" y="-14" width="88" height="12" rx="6" fill="#1E4D4F"/>
+    <rect x="-28" y="8" width="56" height="10" rx="5" fill="#D96B27"/>
+    <path d="M-112 -10l-16 -12v44l16 -12z" fill="#1E4D4F"/>
+    <path d="M112 -10l16 -12v44l-16 -12z" fill="#1E4D4F"/>
+  </g>
+</svg>

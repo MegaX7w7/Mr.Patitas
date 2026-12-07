@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/*
- * Configuración centralizada de identidad visual (colores y tipografía).
- * Modificar estos valores actualiza toda la interfaz de Mr. Patitas
- * sin necesidad de editar cada componente por separado.
- */
 @theme {
   --color-brand-primary: #d96b27;
   --color-brand-primary-hover: #c2591a;

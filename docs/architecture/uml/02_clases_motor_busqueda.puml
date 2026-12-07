@@ -1,0 +1,108 @@
+@startuml
+title Mr. Patitas — Diagrama de Clases del Motor de Búsqueda (6 Componentes)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Product {
+  +id: string
+  +sku: string
+  +displayName: string
+  +nameIsProposed: boolean
+  +category: string
+  +categorySource: string
+  +species: ProductSpecies
+  +speciesEvidence: string
+  +sourceCharacteristics: string
+  +normalizedCharacteristics: string
+  +materials: string[]
+  +attributes: string[]
+  +tags: string[]
+  +priceCop: number
+  +stock: number
+  +isActive: boolean
+}
+
+class ProductHashTable {
+  -byId: Map<string, Product>
+  -skuToId: Map<string, string>
+  +set(product: Product): void
+  +getById(id: string): Product | undefined
+  +getBySku(sku: string): Product | undefined
+  +delete(id: string): boolean
+  +replaceAll(products: Product[]): void
+}
+
+class InvertedIndex {
+  -fieldIndex: Map<SearchField, Map<string, Set<string>>>
+  -globalTokenIndex: Map<string, Set<string>>
+  -vocabTokenIndex: Map<string, Set<string>>
+  -facetIndex: Map<string, Map<string, Set<string>>>
+  +indexProduct(product: Product): void
+  +removeProduct(productId: string): void
+  +getFieldPostings(field, token): ReadonlySet<string>
+  +getTokenPostings(token, allowPrefix): Set<string>
+  +resolveTokenPostings(token, allowPrefix): ResolvedTokenPostings
+  +getFacetPostings(facet, value): ReadonlySet<string>
+}
+
+class SetOperations <<utility>> {
+  +intersectTwo(a, b): Set<T>
+  +intersectAll(sets): Set<T>
+  +unionAll(sets): Set<T>
+  +difference(base, excluded): Set<T>
+}
+
+class Trie {
+  -root: TrieNode
+  -nodeCount: number
+  +insert(text, kind, weight): void
+  +searchPrefix(prefix): TrieNode | null
+  +remove(text): boolean
+  +enumerateSuggestions(prefix, limit): SuggestionItem[]
+}
+
+class RankingEngine {
+  +scoreCandidate(product, query, tokens, index): SearchResultItem
+  +rank(candidates, query, tokens, index, opts): SearchResultItem[]
+}
+
+class RecommendationEngine {
+  +recommend(productId, store, index, opts): RecommendationItem[]
+}
+
+class IndexManager {
+  +store: ProductHashTable
+  +invertedIndex: InvertedIndex
+  +trie: Trie
+  +rebuild(products: Product[]): void
+  +upsertProduct(product: Product): void
+  +removeProduct(productId: string): boolean
+  +getSnapshotMeta(): IndexSnapshotMeta
+}
+
+class SearchService {
+  +indexManager: IndexManager
+  +rankingEngine: RankingEngine
+  +recommendationEngine: RecommendationEngine
+  +loadCatalog(products: Product[]): void
+  +suggest(prefix, limit): SuggestionItem[]
+  +search(query, filters, options): SearchResponse
+  +recommend(productId, limit): RecommendationItem[]
+  +getFacets(): AvailableFacets
+  +getIndexStats(): IndexStats
+  +shouldDelegateToServerSql(catalogSize): boolean
+}
+
+SearchService *-- IndexManager
+SearchService *-- RankingEngine
+SearchService *-- RecommendationEngine
+IndexManager *-- ProductHashTable
+IndexManager *-- InvertedIndex
+IndexManager *-- Trie
+ProductHashTable o-- "0..*" Product
+SearchService ..> SetOperations : combina postings
+RankingEngine ..> InvertedIndex : consulta campos coincidentes
+RecommendationEngine ..> ProductHashTable
+RecommendationEngine ..> InvertedIndex
+RecommendationEngine ..> SetOperations
+@enduml

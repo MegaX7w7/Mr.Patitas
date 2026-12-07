@@ -1,0 +1,86 @@
+@startuml
+title Mr. Patitas — Diagrama Entidad-Relación (Supabase PostgreSQL)
+skinparam shadowing false
+
+entity "auth.users" as users {
+  * id : uuid <<PK>>
+  --
+  email : text
+  encrypted_password : text
+}
+
+entity "public.profiles" as profiles {
+  * id : uuid <<PK, FK>>
+  --
+  full_name : text
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "public.products" as products {
+  * id : uuid <<PK>>
+  --
+  * sku : text <<UNIQUE>>
+  display_name : text
+  name_is_proposed : boolean
+  category : text
+  category_source : text
+  species : product_species
+  species_evidence : text
+  source_characteristics : text
+  normalized_characteristics : text
+  materials : text[]
+  attributes : text[]
+  tags : text[]
+  price_cop : integer <<CHECK >= 0>>
+  currency_code : text
+  currency_is_assumed : boolean
+  stock : integer <<CHECK >= 0>>
+  image_key : text
+  image_alt : text
+  image_is_illustrative : boolean
+  is_active : boolean
+  search_vector : tsvector <<GIN>>
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "public.cart_items" as cart_items {
+  * id : uuid <<PK>>
+  --
+  * user_id : uuid <<FK, UNIQUE(user_id, product_id)>>
+  * product_id : uuid <<FK, UNIQUE(user_id, product_id)>>
+  quantity : integer <<CHECK > 0>>
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "public.orders" as orders {
+  * id : uuid <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  status : text <<INITIATED>>
+  total_cop : integer
+  item_count : integer
+  created_at : timestamptz
+}
+
+entity "public.order_items" as order_items {
+  * id : uuid <<PK>>
+  --
+  * order_id : uuid <<FK>>
+  * product_id : uuid <<FK>>
+  sku_snapshot : text
+  name_snapshot : text
+  unit_price_cop : integer
+  quantity : integer
+  subtotal_cop : integer
+}
+
+users ||--o| profiles : "1:1 perfil"
+users ||--o{ cart_items : "1:N carrito (RLS)"
+products ||--o{ cart_items : "referenciado"
+users ||--o{ orders : "1:N pedidos (RLS)"
+orders ||--|{ order_items : "1:N líneas"
+products ||--o{ order_items : "snapshot precio/SKU"
+@enduml

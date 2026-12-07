@@ -1,27 +1,41 @@
 {
   "name": "mr-patitas-frontend",
   "private": true,
-  "version": "0.1.0",
-  "description": "Frontend del catálogo virtual Mr. Patitas (Entrega 2 de 3)",
+  "version": "1.0.0",
+  "description": "Catálogo virtual Mr. Patitas con motor híbrido de búsqueda, Supabase y modo offline",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "benchmark": "node ../scripts/run_benchmark.mjs",
     "build": "tsc -b && vite build",
+    "build:offline": "tsc -b && vite build --mode offline",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.22.0",
     "@tailwindcss/vite": "^4.1.0",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
     "vite": "^6.2.1",
-    "vite-plugin-singlefile": "^2.2.0"
+    "vite-plugin-singlefile": "^2.2.0",
+    "vitest": "^3.0.8"
   }
 }

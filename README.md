@@ -1,74 +1,80 @@
 # Mr. Patitas — Catálogo Virtual para Perros y Gatos
 
-Proyecto universitario de la asignatura *Software en Equipo* (metodología **TSPi**) — **Institución Universitaria Politécnico Grancolombiano**.
-
-> **Estado actual — Entrega 2 de 3:** Avance funcional de la interfaz web con diseño adaptable a escritorio y móvil, **6 productos de prueba** y distribución portable en un solo archivo HTML (`entrega/MrPatitas.html`) que abre directamente en el navegador sin instalaciones ni conexión a Internet.
+Aplicación web full-stack progresiva para el proyecto académico **Mr. Patitas** (*Software en Equipo* — metodología **TSPi**, Institución Universitaria Politécnico Grancolombiano). Combina un frontend **React + TypeScript + Vite + Tailwind CSS** desplegable en **Render Static Site**, **Supabase** (PostgreSQL + Auth + Data API + RLS + RPC) como fuente única de verdad y un **motor híbrido de búsqueda de seis componentes** sobre el catálogo de **20 SKU (`SKU001`–`SKU020`)**.
 
 ---
 
-## Cómo abrir la aplicación (sin instalaciones)
+## 1. Inicio rápido
 
-1. Copie la carpeta **`entrega/`** a cualquier ubicación en Windows (incluso si la ruta tiene espacios).
-2. Haga doble clic en **`entrega/iniciar_mr_patitas.bat`** (o directamente en **`entrega/MrPatitas.html`**).
-
-- **Requisitos:** cualquier navegador moderno en Windows (Edge, Chrome o Firefox).
-- **No requiere:** Node.js, npm, VS Code, PostgreSQL, servidores locales ni Internet.
-- **Datos de prueba:** los 6 productos, precios y existencias son de ejemplo y no corresponden a inventario comercial real.
-
----
-
-## Comandos para el equipo de desarrollo
-
-Requisitos: **Node.js** y **npm**.
+### Desarrollo local (online conectado a Supabase)
 
 ```powershell
-# Instalar dependencias del frontend
-npm --prefix frontend install
-
-# Ejecutar el servidor de desarrollo local (Vite)
+npm --prefix frontend ci
+Copy-Item frontend\.env.example frontend\.env
+# Completar VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY en frontend/.env
 npm --prefix frontend run dev
-
-# Compilar y actualizar entrega/MrPatitas.html
-npm --prefix frontend run build
 ```
 
----
+### Calidad, pruebas y compilación
 
-## Documentación del proyecto
-
-Para mantener este README breve, la explicación detallada está dividida por temas en **`docs/documentacion/`**:
-
-| Documento | Contenido |
-| :--- | :--- |
-| **[Arquitectura y funcionamiento](docs/documentacion/arquitectura.md)** | Diagrama de componentes, organización del frontend, separación desarrollo vs. ejecución, cómo funciona `iniciar_mr_patitas.bat` y pruebas realizadas. |
-| **[Guía de desarrollo y mantenimiento](docs/documentacion/guia-desarrollo.md)** | Cómo abrir el proyecto en VS Code, usar Vite, editar productos/categorías/imágenes/colores, compilar y probar `entrega/`. |
-| **[Motor de búsqueda y tablas hash](docs/documentacion/motor-busqueda-y-estructuras.md)** | Diseño técnico para la entrega final: por qué usar `ProductHashTable`, índices invertidos, operaciones de conjuntos, `Trie`, ranking, recomendaciones y complejidad Big O. |
-| **[Requisitos y catálogo de prueba](docs/documentacion/requisitos-y-estado.md)** | Detalle de los 6 productos de prueba y estado actual de `RF01–RF13`, `RNF01–RNF07` y `CP01–CP12`. |
-| **[Diagrama PlantUML](docs/arquitectura/Arquitectura_MVP_Mr_Patitas.puml)** | Archivo fuente PlantUML de componentes y despliegue de esta entrega. |
-
----
-
-## Estructura del repositorio
-
-```text
-Mr.Patitas/
-├── entrega/                 # Carpeta lista para revisión (iniciar_mr_patitas.bat, MrPatitas.html, LEEME.txt)
-├── frontend/                # Código fuente web (React + TypeScript + Vite + Tailwind CSS)
-├── docs/
-│   ├── documentacion/       # Guías detalladas en Markdown (.md)
-│   ├── arquitectura/        # Diagrama PlantUML y referencia de arquitectura
-│   ├── fuentes/             # Documentos base de la asignatura
-│   └── prompts/             # Documentos técnicos de apoyo
-├── backend/                 # Reservado para la entrega final (Fastify + PostgreSQL)
-├── tests/                   # Reservado para pruebas automatizadas
-├── scripts/                 # Reservado para scripts de apoyo
-├── .gitignore
-└── README.md
+```powershell
+npm --prefix frontend run typecheck      # TypeScript strict
+npm --prefix frontend run lint           # ESLint
+npm --prefix frontend run test           # Vitest (motor de búsqueda + 20 SKU)
+npm --prefix frontend run benchmark      # Benchmark (20, 1k, 10k, 100k)
+npm --prefix frontend run build          # Build web online optimizado (frontend/dist/)
+npm --prefix frontend run build:offline  # Paquete offline BAT (entrega/MrPatitas.html)
 ```
 
+### Modo demostración offline (Windows, sin Node.js ni Internet)
+
+Copiar la carpeta **`entrega/`** y abrir **`entrega/iniciar_mr_patitas.bat`**. Este modo incluye los 20 SKU, búsqueda híbrida, filtros, detalle y recomendaciones localmente; **no sustituye la versión web online** (login, carrito persistente e inicio de pedidos requieren Render + Supabase).
+
 ---
 
-## Alcance de la Entrega 2 de 3 vs. Entrega final (3 de 3)
+## 2. Arquitectura resumida
 
-- **Incluido en esta entrega (2 de 3):** React, TypeScript, Vite, Tailwind CSS v4, `vite-plugin-singlefile`, 6 productos de prueba con ilustraciones SVG integradas y lanzador `.bat` para Windows.
-- **Planeado para la entrega final (3 de 3):** backend en Node.js + Fastify, base de datos PostgreSQL con ORM (Prisma o Drizzle), registro e inicio de sesión, catálogo de al menos 20 artículos (`RF06`), carrito de compras, validación de stock y el [motor de búsqueda con tablas hash](docs/documentacion/motor-busqueda-y-estructuras.md).
+```mermaid
+flowchart LR
+    USER["Navegador Web"] -->|HTTPS| RENDER["Render Static Site<br/>React + TS + Tailwind<br/>Motor de búsqueda (6 comp.)"]
+    RENDER -->|Auth JWT| AUTH["Supabase Auth"]
+    RENDER -->|publishable key + RLS| API["Supabase Data API + RPC"]
+    API --> PG[("PostgreSQL<br/>products, profiles, cart_items,<br/>orders, order_items")]
+
+    OFFUSER["PC Windows (Demo Offline)"] -->|doble clic| BAT["entrega/iniciar_mr_patitas.bat"]
+    BAT -->|file://| HTML["entrega/MrPatitas.html<br/>20 SKU embebidos (sin Auth/BD)"]
+```
+
+- **Decisión clave ([ADR-001](docs/architecture/ADR-001-supabase-vs-fastify.md)):** se adopta **Supabase** (PostgreSQL + Auth + RLS + RPC transaccionales) con **Render Static Site** en lugar de un servidor Fastify separado, logrando costo \$0 sin suspensión de API.
+- **Motor de búsqueda ([`docs/SEARCH_ENGINE.md`](docs/SEARCH_ENGINE.md)):** `ProductHashTable`, `InvertedIndex`, `SetOperations`, `Trie` (sugerencias separadas de resultados), `RankingEngine` explicable y `RecommendationEngine` secundario.
+
+---
+
+## 3. Mapa de READMEs por módulo
+
+| Módulo | README | Propósito |
+| :--- | :--- | :--- |
+| **Frontend** | [`frontend/README.md`](frontend/README.md) | Componentes React, variables `VITE_*`, scripts, build online vs. offline. |
+| **Supabase / SQL** | [`supabase/README.md`](supabase/README.md) | Migración inicial, seed idempotente de 20 SKU, índices, RLS, RPC y backups. |
+| **Documentación** | [`docs/README.md`](docs/README.md) | Índice completo de guías, diccionario de datos, trazabilidad y fuentes. |
+| **Arquitectura y UML** | [`docs/architecture/README.md`](docs/architecture/README.md) | ADR-001 y 7 diagramas PlantUML en `docs/architecture/uml/`. |
+| **Despliegue y costos** | [`docs/deployment/README.md`](docs/deployment/README.md) | Resumen de despliegue, cuotas gratuitas verificadas (2026-12-06) y riesgos. |
+| **Pruebas y benchmarks** | [`tests/README.md`](tests/README.md) | Suite Vitest, pruebas SQL RLS, especificación Playwright y benchmark reproducible. |
+| **Scripts Windows** | [`scripts/README.md`](scripts/README.md) | Scripts `.bat` de validación/empaquetado y lanzador offline `entrega/`. |
+| **Equipo y Git** | [`docs/team/README.md`](docs/team/README.md) | Ramas, commits, Pull Requests, Definition of Done y política de privacidad. |
+
+---
+
+## 4. Guías clave de entrega
+
+- [Guía de usuario](docs/USER_GUIDE.md) · [Guía del desarrollador](docs/DEVELOPER_GUIDE.md)
+- [Configuración de Supabase](docs/SUPABASE_SETUP.md) · [Despliegue en Render](docs/RENDER_DEPLOY.md)
+- [Motor de búsqueda](docs/SEARCH_ENGINE.md) · [Diccionario de datos (20 SKU)](docs/DATA_DICTIONARY.md)
+- [Matriz de trazabilidad RF/RNF/CP](docs/requirements/traceability.md) · [Distribución del equipo](docs/TEAM_HANDOFF.md) · [Bitácora de implementación](docs/implementation/IMPLEMENTATION_LOG.md)
+
+---
+
+## 5. Estado general y pendientes externos
+
+- **Implementado y validado localmente (etapa de auditoría cerrada):** reconciliación 20/20 SKU de `docs/fuentes/PRODUCTOS.xlsx` con JSON, `supabase/seed.sql` y frontend; migraciones incrementales versionadas (`000002` aplicada en Supabase remoto con permisos RPC verificados solo para `authenticated`, y `000003` preparada para `profiles`/`handle_new_user`); frontend adaptado 100% a escrituras RPC (`upsert_cart_item`, `remove_cart_item`, `initiate_order_from_cart`) con `SELECT` por RLS; motor de búsqueda de 6 componentes; **33/33 pruebas Vitest**, `typecheck`, `lint`, benchmark reproducible (`20`–`100k`), build online (`frontend/dist/`), paquete offline (`entrega/MrPatitas.html`), 9 READMEs enlazados y 7 diagramas UML vigentes.
+- **Pendiente de ejecución manual para pruebas funcionales:** aplicar [`supabase/migrations/20261206000003_profiles_and_trigger_hardening.sql`](supabase/migrations/20261206000003_profiles_and_trigger_hardening.sql) y ejecutar [`supabase/tests/rls_security.sql`](supabase/tests/rls_security.sql) en Supabase SQL Editor; iniciar las pruebas funcionales locales/remotas (`npm --prefix frontend run dev`, Auth, carrito y checkout) y publicar en GitHub/Render cuando lo autorices.

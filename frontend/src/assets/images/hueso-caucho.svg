@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-label="Ilustración referencial de hueso de caucho para perros">
+  <rect width="400" height="280" rx="20" fill="#FFF3E7"/>
+  <ellipse cx="200" cy="222" rx="116" ry="15" fill="#9A4816" opacity="0.14"/>
+  <g transform="translate(200 144) rotate(-14)">
+    <rect x="-78" y="-22" width="156" height="44" rx="18" fill="#D96B27"/>
+    <circle cx="-82" cy="-22" r="26" fill="#D96B27"/>
+    <circle cx="-82" cy="22" r="26" fill="#D96B27"/>
+    <circle cx="82" cy="-22" r="26" fill="#D96B27"/>
+    <circle cx="82" cy="22" r="26" fill="#D96B27"/>
+    <rect x="-46" y="-8" width="92" height="16" rx="8" fill="#F4A574" opacity="0.5"/>
+  </g>
+</svg>

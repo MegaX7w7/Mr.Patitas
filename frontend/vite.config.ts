@@ -21,21 +21,52 @@ function exportStandaloneHtmlPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  base: './',
-  plugins: [
-    react(),
-    tailwindcss(),
-    viteSingleFile({
-      removeViteModuleLoader: true,
-    }),
-    exportStandaloneHtmlPlugin(),
-  ],
-  build: {
-    target: 'es2020',
-    assetsInlineLimit: 100_000_000,
-    cssCodeSplit: false,
-    outDir: 'dist',
-    emptyOutDir: true,
-  },
+export default defineConfig(({ mode }) => {
+  const isOffline = mode === 'offline' || process.env.DEMO_OFFLINE === 'true';
+
+  if (isOffline) {
+    return {
+      base: './',
+      envPrefix: '__OFFLINE_DISABLED__',
+      define: {
+        __DEMO_OFFLINE__: 'true',
+      },
+      plugins: [
+        react(),
+        tailwindcss(),
+        viteSingleFile({
+          removeViteModuleLoader: true,
+        }),
+        exportStandaloneHtmlPlugin(),
+      ],
+      build: {
+        target: 'es2020',
+        assetsInlineLimit: 100_000_000,
+        cssCodeSplit: false,
+        outDir: 'dist',
+        emptyOutDir: true,
+      },
+    };
+  }
+
+  return {
+    base: '/',
+    define: {
+      __DEMO_OFFLINE__: 'false',
+    },
+    plugins: [react(), tailwindcss()],
+    build: {
+      target: 'es2020',
+      outDir: 'dist',
+      emptyOutDir: true,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            react: ['react', 'react-dom'],
+            supabase: ['@supabase/supabase-js'],
+          },
+        },
+      },
+    },
+  };
 });

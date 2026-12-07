@@ -1,0 +1,25 @@
+@startuml
+title Mr. Patitas — Pipelines de Despliegue Online (Render) y Paquete Offline (BAT)
+left to right direction
+skinparam shadowing false
+
+package "Flujo 1: Web Online (Render Static Site)" {
+  rectangle "GitHub (main)" as GH
+  rectangle "Render Build\n(root: frontend)\nnpm ci && npm run build" as RBuild
+  rectangle "frontend/dist/\n(assets separados + CDN)" as RDist
+  rectangle "Sitio HTTPS\n*.onrender.com\n(conectado a Supabase)" as RLive
+  GH --> RBuild : auto-deploy
+  RBuild --> RDist : Vite build estándar
+  RDist --> RLive : publica static site
+}
+
+package "Flujo 2: Demostración Offline (Windows BAT)" {
+  rectangle "PC Desarrollador\nnpm run build:offline" as OffBuild
+  rectangle "vite-plugin-singlefile\n(DEMO_OFFLINE=true)" as Single
+  rectangle "entrega/\nMrPatitas.html +\niniciar_mr_patitas.bat +\nLEEME.txt" as Pkg
+  rectangle "PC Profesora\nfile:// sin Node ni red" as ProfPC
+  OffBuild --> Single
+  Single --> Pkg : exporta HTML único
+  Pkg --> ProfPC : doble clic en BAT
+}
+@enduml

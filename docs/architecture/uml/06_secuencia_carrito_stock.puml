@@ -1,0 +1,48 @@
+@startuml
+title Mr. Patitas — Secuencia de Carrito (RPC Exclusivos), Validación de Stock e Inicio de Pedido
+skinparam shadowing false
+
+actor Cliente
+participant "ProductDetail / CartDrawer\n(React)" as UI
+participant "cartService" as CartSvc
+participant "Supabase Data API\n(JWT autenticado)" as API
+database "PostgreSQL\n(RLS + Triggers + RPC SECURITY DEFINER\nsearch_path = '')" as DB
+
+note over API, DB
+  Escritura directa INSERT/UPDATE/DELETE revocada en public.cart_items.
+  Solo SELECT permitido a authenticated bajo RLS (user_id = auth.uid()).
+  RPCs restringidos a authenticated (anon = false).
+end note
+
+Cliente -> UI : abre carrito autenticado
+UI -> CartSvc : fetchUserCart()
+CartSvc -> API : SELECT id, product_id, quantity FROM cart_items (RLS)
+API -> DB : filtra por user_id = auth.uid()
+DB --> UI : ítems propios y subtotales desde products.price_cop
+
+Cliente -> UI : agrega o actualiza cantidad de un producto
+UI -> CartSvc : upsertCartQuantity(productId, qty, stock)
+CartSvc -> CartSvc : validación inicial (entero > 0 y <= stock)
+CartSvc -> API : rpc("upsert_cart_item", { p_product_id, p_quantity })
+API -> DB : valida auth.uid(); pg_advisory_xact_lock(user_id);\nbloquea product FOR SHARE; verifica activo y quantity <= stock;\nupsert (user_id, product_id)
+alt Sin sesión (42501), producto inactivo (P0002) o stock insuficiente (P0001)
+  DB --> API : error SQL controlado
+  API --> UI : mensaje comprensible + refresca catálogo si aplica
+else Stock válido
+  DB --> API : fila cart_items actualizada
+  API --> UI : refresca carrito (SELECT RLS) y recalcula subtotales
+end
+
+Cliente -> UI : pulsa "Retirar" sobre un ítem
+UI -> CartSvc : removeCartItem(productId)
+CartSvc -> API : rpc("remove_cart_item", { p_product_id })
+API -> DB : valida auth.uid(); pg_advisory_xact_lock(user_id);\nDELETE FROM public.cart_items WHERE user_id = auth.uid() AND product_id = p_product_id
+DB --> UI : refresca carrito (SELECT RLS)
+
+Cliente -> UI : pulsa "Iniciar pedido" (RF03)
+UI -> CartSvc : initiateOrderFromCart()
+CartSvc -> API : rpc("initiate_order_from_cart")
+API -> DB : BEGIN; valida auth.uid();\npg_advisory_xact_lock(user_id) + bloquea cart_items y products FOR UPDATE OF c, p (ordenado por c.product_id);\nvalida carrito no vacío, activos y stock;\ncrea orders + order_items con snapshot de products.price_cop,\ndescuenta stock y limpia cart_items; COMMIT (o ROLLBACK total ante error)
+DB --> API : OrderSummary (orderId, totalCop, itemCount, INITIATED)
+API --> UI : muestra confirmación y refresca catálogo/índices y carrito
+@enduml

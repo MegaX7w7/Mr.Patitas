@@ -1,0 +1,48 @@
+@startuml
+title Mr. Patitas — Secuencia de Búsqueda Híbrida, Trie y Delegación SQL Server-Side
+skinparam shadowing false
+
+actor Usuario
+participant "SearchBar / App\n(React)" as UI
+participant "SearchService\n(en memoria)" as Service
+participant "Trie" as Trie
+participant "ProductHashTable" as Hash
+participant "InvertedIndex" as Index
+participant "SetOperations" as Sets
+participant "RankingEngine" as Rank
+participant "catalogService\n(RPC Supabase)" as Rpc
+
+Usuario -> UI : escribe consulta (ej. "fique" o "SKU009")
+UI -> UI : debounce 250 ms + incrementa requestSeq
+
+par Sugerencias de texto (panel separado)
+  UI -> Service : suggest(query, limit=5)
+  Service -> Trie : enumerateSuggestions(prefix, 5)
+  Trie --> Service : SuggestionItem[]
+  Service --> UI : sugerencias Trie (sin tarjetas)
+else Búsqueda de productos
+  alt Catálogo <= VITE_SEARCH_MEMORY_THRESHOLD (modo actual 20 SKU o offline)
+    UI -> Service : search(query, filters)
+    Service -> Service : normaliza texto/SKU (preserva ñ)
+    alt Coincide formato SKU exacto
+      Service -> Hash : getBySku(normalizedSku)
+      Hash --> Service : Product directo
+    else Consulta por texto y/o filtros
+      Service -> Index : getTokenPostings() + getFacetPostings()
+      Index --> Service : conjuntos Set<ProductId>
+      Service -> Sets : unionAll (OR faceta) + intersectAll (AND desde p_min)
+      Sets --> Service : C candidatos únicos
+      Service -> Hash : getById(id) + filtro rango precio/stock
+      Hash --> Service : Product[] candidatos
+    end
+    Service -> Rank : rank(candidatos, query, tokens, Index)
+    Rank --> Service : SearchResultItem[] con score y matchReasons
+    Service --> UI : SearchResponse (items, totalCandidates C, appliedPolicy)
+  else Catálogo > VITE_SEARCH_MEMORY_THRESHOLD (escalado online)
+    UI -> Rpc : searchProductsOnServer(query, filters, page)
+    Rpc --> UI : RPC public.search_products_server (GIN + B-tree)
+  end
+end
+
+UI --> Usuario : muestra panel de sugerencias y grilla de productos por separado
+@enduml

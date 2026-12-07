@@ -1,6 +1,6 @@
-[← Volver al README principal](../../README.md)
-
 # Motor de Búsqueda y Decisión de Usar Tablas Hash
+
+[← Volver al README principal](../../README.md)
 
 > **Estado:** Diseño técnico planificado para la **Entrega final (3 de 3)** — todavía no está implementado en el código de la Entrega 2 de 3.
 
@@ -10,7 +10,8 @@
 
 El motor de búsqueda de **Mr. Patitas** se plantea como un **módulo independiente de la interfaz web**, encargado de resolver búsquedas por ID, texto y atributos, autocompletado mientras el usuario escribe, ordenamiento por relevancia y recomendaciones relacionadas.
 
-### ¿Por qué elegimos Tablas Hash y un enfoque híbrido?
+### Por qué elegimos Tablas Hash y un enfoque híbrido
+
 En un catálogo que puede crecer por encima del mínimo inicial de 20 artículos, recorrer un arreglo elemento por elemento en cada búsqueda ($O(n)$) obliga a inspeccionar todo el inventario cada vez que se consulta un producto o se combinan filtros. Para evitarlo y aplicar estructuras de datos propias de la carrera a escala académica, el diseño integra seis módulos coordinados:
 
 1. **`ProductHashTable`:** acceso directo a productos por su identificador.
@@ -27,15 +28,18 @@ El objetivo no es replicar una plataforma comercial masiva ni montar un motor di
 ## 2. Modelo de producto y estructuras principales
 
 ### Modelo de referencia
+
 ```text
 Product {
   id, name, normalizedName, category, species, brand,
   price, stock, available, tags, description
 }
 ```
+
 Los atributos definitivos se ajustarán al catálogo completo de la entrega final.
 
 ### 2.1 `ProductHashTable` (`Map<ProductID, Product>`)
+
 - **Función:** recuperar el objeto completo de un producto a partir de su `ProductID` sin recorrer todo el catálogo. Centraliza las lecturas cuando el usuario abre el detalle de un producto o cuando el motor hidrata los identificadores devueltos por los filtros.
 - **Complejidad:**
   - En una tabla hash convencional el acceso exacto es **$O(1)$ esperado** bajo una buena función de dispersión.
@@ -43,6 +47,7 @@ Los atributos definitivos se ajustarán al catálogo completo de la entrega fina
 - **Comparación con arreglos pequeños:** con solo 20 productos, un recorrido lineal en un `Array` puede ser incluso más rápido en tiempo absoluto por tener menos *overhead* de memoria. La ventaja de las tablas hash y los índices invertidos se observa con claridad al escalar el catálogo (1.000, 10.000 y 100.000 productos).
 
 ### 2.2 `InvertedIndex`
+
 - **Índice por atributos:** `Map<Field, Map<NormalizedValue, Set<ProductID>>>`
 - **Índice textual:** `Token -> PostingList` (`Set<ProductID>`)
 - **Ejemplos de entradas:**
@@ -53,6 +58,7 @@ Los atributos definitivos se ajustarán al catálogo completo de la entrega fina
 - **Rangos numéricos (precios):** una tabla hash exacta no sirve para consultas por rango (ej. precio entre \$20.000 y \$60.000); para eso se utiliza un índice ordenado o **B-tree** (disponible de forma nativa en PostgreSQL).
 
 ### 2.3 `SetOperations` (`AND` / `OR`)
+
 - **`AND` (intersección):** devuelve los `ProductID` que cumplen todos los filtros activos. Para reducir comparaciones se parte siempre del **posting más pequeño ($p_{\min}$)** y se verifica pertenencia en los demás $q$ conjuntos, con un coste orientativo esperado de **$O(p_{\min} \cdot q)$**.
 - **`OR` (unión):** une los postings y elimina duplicados con `Set`, con coste proporcional a la **suma de los tamaños de los postings**.
 - **Precisión algorítmica:** no se debe afirmar que una búsqueda avanzada es $O(k)$ solo porque devuelve $k$ resultados; el coste real depende del tamaño de los postings y del número de candidatos procesados ($C$).
@@ -70,6 +76,7 @@ Los atributos definitivos se ajustarán al catálogo completo de la entrega fina
 ## 4. `RankingEngine` y `RecommendationEngine`
 
 ### 4.1 `RankingEngine`
+
 Recibe los **$C$ candidatos únicos** filtrados y calcula un puntaje explicable:
 
 $$\text{score} = w_1 \cdot \text{textMatch} + w_2 \cdot \text{attributeMatch} + w_3 \cdot \text{availability} + w_4 \cdot \text{popularity}$$
@@ -78,6 +85,7 @@ $$\text{score} = w_1 \cdot \text{textMatch} + w_2 \cdot \text{attributeMatch} + 
 - **Complejidad:** puntuar $C$ candidatos cuesta **$O(C)$**, ordenarlos completamente **$O(C \log C)$**, y obtener solo los mejores $k$ con un *heap* cuesta **$O(C \log k)$**.
 
 ### 4.2 `RecommendationEngine`
+
 - Enfoque basado en contenido (*content-based*) usando especie, categoría, etiquetas (*tags*) y reglas de productos complementarios. Para comparar etiquetas se puede usar la similitud de Jaccard:
 
 $$\text{Jaccard}(A, B) = \frac{|A \cap B|}{|A \cup B|}$$
