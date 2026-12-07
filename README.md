@@ -74,7 +74,13 @@ flowchart LR
 
 ---
 
-## 5. Estado general y pendientes externos
+## 5. Tecnologías utilizadas
 
-- **Implementado y validado localmente (etapa de auditoría cerrada):** reconciliación 20/20 SKU de `docs/fuentes/PRODUCTOS.xlsx` con JSON, `supabase/seed.sql` y frontend; migraciones incrementales versionadas (`000002` aplicada en Supabase remoto con permisos RPC verificados solo para `authenticated`, y `000003` preparada para `profiles`/`handle_new_user`); frontend adaptado 100% a escrituras RPC (`upsert_cart_item`, `remove_cart_item`, `initiate_order_from_cart`) con `SELECT` por RLS; motor de búsqueda de 6 componentes; **33/33 pruebas Vitest**, `typecheck`, `lint`, benchmark reproducible (`20`–`100k`), build online (`frontend/dist/`), paquete offline (`entrega/MrPatitas.html`), 9 READMEs enlazados y 7 diagramas UML vigentes.
-- **Pendiente de ejecución manual para pruebas funcionales:** aplicar [`supabase/migrations/20261206000003_profiles_and_trigger_hardening.sql`](supabase/migrations/20261206000003_profiles_and_trigger_hardening.sql) y ejecutar [`supabase/tests/rls_security.sql`](supabase/tests/rls_security.sql) en Supabase SQL Editor; iniciar las pruebas funcionales locales/remotas (`npm --prefix frontend run dev`, Auth, carrito y checkout) y publicar en GitHub/Render cuando lo autorices.
+| Capa | Tecnologías | Rol en el proyecto |
+| :--- | :--- | :--- |
+| **Interfaz de usuario** | React 19, TypeScript (`strict`), Tailwind CSS v4 | Construcción de componentes reactivos, tipado estricto y diseño adaptable móvil/escritorio. |
+| **Empaquetado y desarrollo** | Vite 6, `vite-plugin-singlefile`, Node.js / npm | Servidor de desarrollo, compilación modular para web (`frontend/dist/`) y generación del archivo único offline (`entrega/MrPatitas.html`). |
+| **Backend y base de datos** | Supabase (PostgreSQL, Auth, Data API, RLS, PL/pgSQL RPC) | Almacenamiento relacional de productos, perfiles, carrito y pedidos, autenticación JWT, políticas Row Level Security y transacciones atómicas de inventario (`@supabase/supabase-js`). |
+| **Motor de búsqueda** | TypeScript puro (`Map`, `Set`, `Trie`, índices invertidos) + PostgreSQL Full-Text (`GIN` / `tsvector` / `B-tree`) | Búsqueda híbrida en memoria (6 componentes) con autocompletado y delegación SQL en servidor cuando el catálogo supera el umbral configurado. |
+| **Calidad y pruebas** | Vitest, ESLint (`typescript-eslint`, React Hooks), Playwright (especificación E2E), scripts SQL de seguridad | Pruebas unitarias y de aceptación del catálogo, verificación de tipos, análisis estático, benchmarks reproducibles y validación RLS/transaccional. |
+| **Despliegue y documentación** | Render Static Site (`render.yaml`), Git / GitHub, PlantUML, Mermaid | Publicación HTTPS estática con reescritura SPA, control de versiones, diagramas de arquitectura y guías técnicas por módulo. |
